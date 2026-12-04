@@ -8,11 +8,12 @@ minors sometimes carried breaking changes, noted per entry below.
 
 ## [Unreleased]
 
-## [1.4.0] — 2026-11-18
+## [1.4.0] — 2026-12-04
 
 Feature release: an autoplay-synced countdown ring for the pagination dots, a hardening pass
-that pins the whole loop × slidesPerView × align combination matrix in e2e, and the weekly
-dependency batch. The API only grows; see the autoplay note below for a behaviour refinement.
+that pins the whole loop × slidesPerView × align combination matrix in e2e, and a dependency
+refresh that lands the stylelint 18 stack and brings the whole dependency tree back to zero
+audit findings. The API only grows; see the autoplay note below for a behaviour refinement.
 
 ### Added
 
@@ -51,18 +52,40 @@ dependency batch. The API only grows; see the autoplay note below for a behaviou
   default while `localhost` health checks can resolve to IPv4, so a ready server was
   sometimes never seen.
 
+### Security
+
+- Dev-dependency chain is back to **0 vulnerabilities across the whole tree** (was 27 flagged
+  paths covering 6 advisories — 1 critical, 1 high, 4 moderate — all in dev tooling; the
+  package itself still has no runtime dependencies beyond React):
+  - `cross-spawn` 7.1.2 — **critical** command injection on Windows when spawning batch
+    files (GHSA-ghv9-86vm-4v8m) and the high argument injection via backslashes before a
+    double quote (GHSA-m6qr-m48x-3xhh).
+  - The `minimatch` override, a leftover of the LIG-26 audit cleanup, was itself pinning
+    every copy to the now-vulnerable 10.x line — raised to `^11.0.10`
+    (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). A new `glob ^14.0.7` override does the same
+    for the jest / test-exclude chain, which only declares 13.x (GHSA-3g3m-2fjr-6pw4,
+    GHSA-qxr8-q827-836c). Both are behaviour-neutral for this repository: the same 43 suites /
+    430 tests run before and after, with identical coverage figures. `overrides` apply to
+    this repository's own install only — consumers are untouched.
+- With the dev tree clean, CI audits the whole tree again (`npm audit --audit-level=high`);
+  the runtime-only variant from the first 1.4.0 draft is retired before release.
+
 ### Internal
 
-- Dev dependencies: in-range batch — ESLint 10.15, @typescript-eslint 8.73 (closes the
-  typescript-estree high advisory), Prettier 3.10, Rollup 4.68, Sass 1.108, Playwright 1.65,
-  size-limit 14.3, user-event 14.6.12, globals 17.14, tslib 2.9. Deferred majors stay
-  deferred (TypeScript 7; the stylelint 18 stack needs a coordinated
-  stylelint-config-standard-scss move — dependabot PRs #105/#106 remain red for that reason).
-- CI audit gate switched to `npm audit --omit=dev --audit-level=high`: the runtime tree is
-  clean (0 vulnerabilities — the package has no runtime dependencies beyond React), while
-  the dev tree is currently blocked by advisories with no patched version at all (picomatch
-  GHSA-fc5q-39xc-vjpf, range `*`, cascading over the latest jest/stylelint). Revisit when
-  upstream fixes land.
+- Dev dependencies: **stylelint 18 stack** landed as one coordinated move — `stylelint`
+  18.2, `stylelint-config-standard` 41.1 and `stylelint-config-standard-scss` 18.0 each
+  require the others' majors, so the individual dependabot PRs for them could never pass
+  `npm ci` on their own (#106, #111–#113 — superseded here, not merged). No config or
+  stylesheet change was needed: the five rules the new standard config turns on
+  (`selector-no-invalid`, `value-no-invalid`, `at-charset-rule-no-invalid`,
+  `selector-no-deprecated`, `selector-no-unmatchable`) report nothing on the source.
+- Dev dependencies: in-range batch on top — @testing-library/jest-dom 8.0 (the major only
+  drops vitest < 5; Jest is unaffected), ESLint 10.16, @typescript-eslint 8.74 (closes the
+  typescript-estree high advisory), Prettier 3.10.2, Rollup 4.70, Sass 1.108, Playwright
+  1.65.2, size-limit 14.3, user-event 14.6.14, React types 19.3.3, globals 17.15, tslib 2.9.
+  Deferred majors stay deferred (TypeScript 7). Contributor-side note: the lint toolchain now
+  needs Node.js 22.22.2+ (CI runs the latest 22.x; documented in CONTRIBUTING) — the
+  package's own `engines` (`>=18`) is unchanged, it only describes the shipped library.
 
 ## [1.3.3] — 2026-10-24
 
@@ -698,7 +721,8 @@ use" now covers analytics, autoplay, and breakpoints too.
   `slidesPerView`, infinite loop, continuous flow (ticker), navigation, pagination,
   auto-scroll, typed analytics, loading fallback.
 
-[Unreleased]: https://github.com/DmitriyBol/lightslide/compare/1.3.3...HEAD
+[Unreleased]: https://github.com/DmitriyBol/lightslide/compare/1.4.0...HEAD
+[1.4.0]: https://github.com/DmitriyBol/lightslide/releases/tag/1.4.0
 [1.3.3]: https://github.com/DmitriyBol/lightslide/releases/tag/1.3.3
 [1.3.2]: https://github.com/DmitriyBol/lightslide/releases/tag/1.3.2
 [1.3.0]: https://github.com/DmitriyBol/lightslide/releases/tag/1.3.0

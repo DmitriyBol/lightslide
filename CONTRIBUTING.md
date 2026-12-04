@@ -19,6 +19,9 @@ Planned work and known gaps are tracked in the repository's
 
 ## Development
 
+You'll need Node.js 22.22.2 or newer (CI runs the latest 22.x) — the stylelint 18 toolchain
+dropped support for older lines.
+
 ```bash
 npm install          # dependencies
 npm test             # Jest + jsdom (unit / integration)
