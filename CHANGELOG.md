@@ -8,6 +8,16 @@ minors sometimes carried breaking changes, noted per entry below.
 
 ## [Unreleased]
 
+## [1.4.1] — 2027-01-02
+
+This maintenance release updates build and test dependencies. The carousel API and
+runtime behavior are unchanged.
+
+- Updated 12 development dependencies and actions/setup-node to 7.2.0 (#116, #119).
+- Updated transitive dependencies in the library and playground to address npm audit findings.
+- Added weekly Dependabot checks for the playground. CI now installs its locked dependencies,
+  audits them and builds the demo before running the browser tests.
+
 ## [1.4.0] — 2026-12-04
 
 Feature release: an autoplay-synced countdown ring for the pagination dots, a hardening pass
@@ -721,7 +731,8 @@ use" now covers analytics, autoplay, and breakpoints too.
   `slidesPerView`, infinite loop, continuous flow (ticker), navigation, pagination,
   auto-scroll, typed analytics, loading fallback.
 
-[Unreleased]: https://github.com/DmitriyBol/lightslide/compare/1.4.0...HEAD
+[Unreleased]: https://github.com/DmitriyBol/lightslide/compare/1.4.1...HEAD
+[1.4.1]: https://github.com/DmitriyBol/lightslide/releases/tag/1.4.1
 [1.4.0]: https://github.com/DmitriyBol/lightslide/releases/tag/1.4.0
 [1.3.3]: https://github.com/DmitriyBol/lightslide/releases/tag/1.3.3
 [1.3.2]: https://github.com/DmitriyBol/lightslide/releases/tag/1.3.2

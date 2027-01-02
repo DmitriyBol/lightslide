@@ -60,7 +60,13 @@ jobs:
         run: npm ci
 
       - name: Install playground dependencies
-        run: npm install --prefix playground
+        run: npm ci --prefix playground
+
+      - name: Audit playground dependencies
+        run: npm audit --prefix playground --audit-level=high
+
+      - name: Build playground
+        run: npm run build --prefix playground
 
       - name: Install Playwright browser (chromium)
         run: npx playwright install --with-deps chromium

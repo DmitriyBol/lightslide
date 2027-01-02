@@ -1,6 +1,6 @@
 {
   "name": "lightslide",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Lightweight, accessible-by-default React carousel & slider: WAI-ARIA semantics out of the box, infinite loop, center align, lazy mounting, and zero-CLS SSR in a ~6 kB core — navigation, pagination, autoplay, flow (ticker), wheel, free scrolling, adaptive height, breakpoints, and typed analytics as tree-shakeable modules. Zero runtime dependencies beyond React.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -207,11 +207,14 @@
   },
   "overrides": {
     "minimatch": "^11.0.10",
-    "glob": "^14.0.7",
+    "glob": "^15.0.21",
     "brace-expansion": "^5.0.9",
     "eslint-plugin-react": {
       "eslint": "$eslint"
-    }
+    },
+    "parse5": "^8.1.1",
+    "domutils": "^4.2.0",
+    "css-what": "^8.1.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
